@@ -1,0 +1,109 @@
+/* --- Filters above the lists --- */
+.filters {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.filters label,
+.city-filter > label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.filters select,
+.city-input input {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  display: block;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+.city-input {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.city-input .clear {
+  padding: 0.2rem 0.6rem;
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  max-width: 32rem;
+}
+.suggestions button {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* --- Rows: name | website | phone | buttons --- */
+.company-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) auto;
+}
+.queue-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto auto;
+}
+.row-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+.row-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+.row-actions button {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.875rem;
+}
+.row-done {
+  opacity: 0.55;
+}
+.row-done:hover,
+.row-done:focus-within {
+  opacity: 1;
+}
+.content {
+  max-width: 1200px;
+}
+/* --- Fixed columns: info wraps, website and phone always in the same place --- */
+.list > .row.company-row,
+.list > .row.queue-row {
+  display: grid;
+  align-items: center;
+  column-gap: 1.5rem;
+}
+.list > .row.company-row {
+  grid-template-columns: minmax(0, 1fr) 12rem 13rem;
+}
+.list > .row.queue-row {
+  grid-template-columns: minmax(0, 1fr) 10rem 13rem 26rem;
+}
+
+/* Company info never sets the width: long text wraps instead */
+.list > .row > div:first-child {
+  min-width: 0;
+}
+.row-about {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+.row-phone {
+  text-align: right;
+}
+.row-website a {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

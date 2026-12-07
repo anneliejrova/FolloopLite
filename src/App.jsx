@@ -11,13 +11,13 @@ export default function App() {
       <nav className="sidebar" aria-label="Huvudmeny">
         <p className="brand">Folloop Lite</p>
         <NavLink to="/" end>Idag</NavLink>
-        <NavLink to="/telefonkon">Telefonkön</NavLink>
+        <NavLink to="/ko">Kön</NavLink>
         <NavLink to="/foretag">Företag</NavLink>
       </nav>
       <main className="content">
         <Routes>
           <Route path="/" element={<Today />} />
-          <Route path="/telefonkon" element={<CallQueue />} />
+          <Route path="/ko" element={<CallQueue />} />
           <Route path="/foretag" element={<Companies />} />
           <Route path="/foretag/:id" element={<CompanyCard />} />
         </Routes>

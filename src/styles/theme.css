@@ -119,10 +119,7 @@ a {
 }
 
 /* --- Company row: name | website | phone, aligned in columns --- */
-.company-row {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) auto;
-}
+
 .row-website a {
   display: block;
   overflow: hidden;

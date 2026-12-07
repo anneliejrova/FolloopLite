@@ -10,6 +10,8 @@ import AddContactForm from '../components/AddContactForm';
 import NoteForm from '../components/NoteForm';
 import History from '../components/History';
 import NoteFlag from '../components/NoteFlag';
+import StatusTag from '../components/StatusTag';
+import StatusControl from '../components/StatusControl';
 
 // Turns a database error into a readable message.
 function errorText(error) {
@@ -162,7 +164,9 @@ export default function CompanyCard() {
 
   return (
     <section className="company-card">
-      <h1>{company.name} <NoteFlag show={hasNotes} /></h1>
+      <h1>{company.name} <NoteFlag show={hasNotes} /><StatusTag status={company.status} /></h1>
+
+      <StatusControl company={company} onChanged={load} />
 
       <div className="big-phones">
         {company.phone && <div><span className="muted">Växel</span> <span className="phone">{formatPhone(company.phone)}</span></div>}
@@ -200,6 +204,7 @@ export default function CompanyCard() {
         <EditableField label="E-post" type="email" value={company.email} onSave={(v) => saveCompany('email', v)} link={(v) => `mailto:${v}`} linkLabel="Mejla ↗" />
         <EditableField label="Webbsida" value={company.website} onSave={(v) => saveCompany('website', v)} link={toHref} />
         <EditableField label="Formulärlänk" value={company.form_url} onSave={(v) => saveCompany('form_url', v)} link={toHref} />
+        <EditableField label="Om företaget" value={company.about} onSave={(v) => saveCompany('about', v)} className="wide" />
       </div>
 
       <h2>Kontaktpersoner</h2>

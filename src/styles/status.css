@@ -1,0 +1,22 @@
+/* --- Status tags after company names --- */
+.status-tag {
+  display: inline-block; margin-left: 0.5rem; padding: 0 0.5rem;
+  font-size: 0.75rem; font-weight: 600; vertical-align: middle;
+  border: 1px solid currentColor; border-radius: 999px;
+}
+h1 .status-tag { font-size: 0.9rem; }
+.status-declined { color: var(--color-overdue); }
+.status-lia { color: var(--color-interest-high); }
+
+/* --- Status buttons and interest on the company card --- */
+.status-control { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2rem; margin: 0.5rem 0 1.25rem; }
+.status-buttons { display: flex; }
+.status-buttons button { border-radius: 0; margin-left: -1px; }
+.status-buttons button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.status-buttons button:last-child { border-radius: 0 6px 6px 0; }
+.status-button[aria-pressed='true'] { font-weight: 700; color: #fff; }
+.status-button-active[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); }
+.status-button-declined[aria-pressed='true'] { background: var(--color-overdue); border-color: var(--color-overdue); }
+.status-button-lia_done[aria-pressed='true'] { background: var(--color-interest-high); border-color: var(--color-interest-high); }
+.interest-select { font-size: 0.875rem; color: var(--color-muted); }
+.interest-select select { display: block; font: inherit; color: var(--color-text); padding: 0.3rem 0.5rem; border: 1px solid var(--color-border); border-radius: 6px; }
