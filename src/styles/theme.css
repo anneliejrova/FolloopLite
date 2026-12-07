@@ -1,0 +1,139 @@
+/* --- Colours: all colours live here --- */
+:root {
+  --color-bg: #f6f6f4;
+  --color-surface: #ffffff;
+  --color-text: #1f2328;
+  --color-muted: #5b6470;
+  --color-border: #dcdfe4;
+  --color-accent: #2f5bd3;
+  --color-accent-bg: #e8eefc;
+  --color-overdue: #b91c1c;
+  --color-today-bg: #fff6dc;
+  --color-interest-high: #15803d;
+  --color-interest-medium: #b45309;
+  --color-interest-low: #1d4ed8;
+  --color-interest-none: #b91c1c;
+  --color-interest-unrated: #4b5563;
+  --color-row-alt: #f1f2f4;
+  --color-row-hover: #e8eefc;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* --- Base --- */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+}
+a {
+  color: var(--color-accent);
+}
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.muted {
+  color: var(--color-muted);
+}
+.error {
+  color: var(--color-overdue);
+}
+
+/* --- Layout --- */
+.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem 0.75rem;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+.brand {
+  font-weight: 700;
+  margin: 0 0.5rem 1rem;
+}
+.sidebar a {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.sidebar a:hover {
+  background: var(--color-bg);
+}
+.sidebar a.active {
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.content {
+  padding: 1.5rem 2rem;
+  max-width: 960px;
+}
+
+/* --- Lists: one continuous list, rows separated only by zebra colours --- */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+}
+.row-title {
+  font-weight: 600;
+}
+
+/* --- Phone number: large and easy to read --- */
+.phone {
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  user-select: all;
+  white-space: nowrap;
+}
+
+/* --- Company row: name | website | phone, aligned in columns --- */
+.company-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) auto;
+}
+.row-website a {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Zebra rows: every other row light grey, so the eye can follow a row to the phone number --- */
+.list > .row:nth-child(even) {
+  background: var(--color-row-alt);
+}
+.list > .row:hover {
+  background: var(--color-row-hover);
+}

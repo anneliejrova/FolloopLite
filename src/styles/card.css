@@ -1,0 +1,182 @@
+/* --- Company card --- */
+h2 {
+  font-size: 1.15rem;
+  margin: 1.75rem 0 0.5rem;
+}
+.small {
+  font-size: 0.875rem;
+}
+button {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+button:hover {
+  background: var(--color-row-alt);
+}
+.link-button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.danger {
+  color: var(--color-overdue);
+}
+.note-flag {
+  color: var(--color-interest-high);
+  margin: 0 0.5rem 0 0.6rem;
+  font-size: 0.9em;
+}
+.big-phones {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.follow-up {
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+}
+.follow-up-today {
+  background: var(--color-today-bg);
+}
+.follow-up-overdue {
+  color: var(--color-overdue);
+  border-color: var(--color-overdue);
+}
+
+/* Editable fields in a two-column grid */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+.field label,
+.add-contact label,
+.dialog label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.field-input {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.field input,
+.add-contact input,
+.dialog input:not([type="radio"]):not([type="checkbox"]),
+.dialog textarea,
+.dialog select {
+  font: inherit;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+}
+.field-link {
+  white-space: nowrap;
+  font-size: 0.875rem;
+}
+.field-msg {
+  font-size: 0.8rem;
+  color: var(--color-interest-high);
+}
+.phone-field input {
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.contact-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+.add-contact {
+  border: 1px dashed var(--color-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+/* History */
+.history {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.history li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.history p {
+  margin: 0.25rem 0 0;
+  white-space: pre-wrap;
+}
+.history-heading {
+  font-weight: 600;
+}
+.history-attempt {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+.history-milestone {
+  font-weight: 600;
+  background: var(--color-today-bg);
+  padding-left: 0.5rem !important;
+}
+
+/* Note dialog */
+.dialog {
+  width: min(560px, 92vw);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+.dialog h2 {
+  margin-top: 0;
+}
+.dialog form > * + * {
+  margin-top: 0.75rem;
+}
+.dialog fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+.dialog .inline {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.dialog .check {
+  color: var(--color-text);
+}
+.dialog-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.channel-icon {
+  color: var(--color-interest-high);
+  font-size: 1.1em;
+}
