@@ -11,6 +11,7 @@ import NoteForm from '../components/NoteForm';
 import History from '../components/History';
 import NoteFlag from '../components/NoteFlag';
 import StatusTag from '../components/StatusTag';
+import InterestTag from '../components/InterestTag';
 import StatusControl from '../components/StatusControl';
 
 // Turns a database error into a readable message.
@@ -164,7 +165,7 @@ export default function CompanyCard() {
 
   return (
     <section className="company-card">
-      <h1>{company.name} <NoteFlag show={hasNotes} /><StatusTag status={company.status} /></h1>
+      <h1>{company.name} <NoteFlag show={hasNotes} /><InterestTag interest={company.interest} /><StatusTag status={company.status} /></h1>
 
       <StatusControl company={company} onChanged={load} />
 

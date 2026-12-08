@@ -6,6 +6,7 @@ import './styles/card.css';
 import './styles/noteform.css';
 import './styles/lists.css';
 import './styles/status.css';
+import './styles/today.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(

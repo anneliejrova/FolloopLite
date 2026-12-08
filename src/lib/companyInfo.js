@@ -1,3 +1,4 @@
+import { followUpState } from './followUp';
 import { toDateKey } from './formatters';
 
 // Adds derived facts to a company loaded with its contacts and notes.
@@ -16,11 +17,15 @@ export function describeCompany(c, now = new Date()) {
     if (n.kind === 'no_answer') attemptsInRow += 1;
   }
   const lastAttemptAt = notes.find((n) => n.kind === 'no_answer')?.created_at ?? null;
+  const lastContact = realNotes[0] ?? null; // newest real note
+  const lastNote = realNotes[0] ?? null;
 
   return {
     ...c,
     primary,
     hasNotes: realNotes.length > 0,
+    lastContactAt: lastContact?.created_at ?? null,
+    lastContactChannel: lastContact ? lastContact.channel ?? '' : null,
     calledAt: latestBy('call'),
     mailedAt: latestBy('email'),
     formAt: latestBy('form'),
@@ -28,6 +33,8 @@ export function describeCompany(c, now = new Date()) {
     // Primary contact's direct number first, then the switchboard.
     displayPhone: primary?.direct_phone || c.phone || anyDirect || null,
     attemptsInRow,
+    lastNoteAt: lastNote?.created_at ?? null,
+    lastNoteChannel: lastNote?.channel ?? null,
     lastAttemptAt,
     triedToday: lastAttemptAt ? toDateKey(new Date(lastAttemptAt)) === toDateKey(now) : false,
   };
@@ -98,4 +105,34 @@ export function filterByCity(list, query) {
 // Puts companies that said no last, keeping the order within each group.
 export function declinedLast(list) {
   return [...list].sort((a, b) => (a.status === 'declined') - (b.status === 'declined'));
+}
+
+// My interest as sort weight; not assessed (null) counts as medium.
+const INTEREST_WEIGHT = { high: 0, medium: 1, low: 2, none: 3 };
+export const interestWeight = (c) => INTEREST_WEIGHT[c.interest] ?? 1;
+
+// Stable sort on my interest (Hög, Medel/Ej bedömd, Låg, Inte alls); keeps the earlier order within each level.
+export function sortByInterest(list, on = true) {
+  if (!on) return list;
+  return [...list].sort((a, b) => interestWeight(a) - interestWeight(b));
+}
+
+// List group in Företag: 0 = follow-up today or passed, 1 = rest, 2 = future follow-up, 3 = said no.
+export function companyGroup(c, now = new Date()) {
+  if (c.status === 'declined') return 3;
+  if (!c.next_call_date) return 1;
+  return followUpState(c.next_call_date, c.next_call_time, now) === 'future' ? 2 : 0;
+}
+
+// Orders Företag: due follow-ups first (earliest first), then the rest, then future follow-ups (soonest first), said no last.
+// Within the middle and "said no" groups the incoming order is kept (name, or interest + name).
+export function sortCompanies(list, now = new Date()) {
+  const when = (c) => `${c.next_call_date} ${c.next_call_time ?? '00:00'}`;
+  return [...list].sort((a, b) => {
+    const ga = companyGroup(a, now);
+    const gb = companyGroup(b, now);
+    if (ga !== gb) return ga - gb;
+    if (ga === 0 || ga === 2) return when(a) < when(b) ? -1 : when(a) > when(b) ? 1 : 0;
+    return 0;
+  });
 }

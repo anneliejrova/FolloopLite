@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CHANNELS, toDateKey } from '../lib/formatters';
+import DayBookings from './DayBookings';
 
 const SUBJECTS = ['Ring tillbaka', 'Intervju', 'Möte'];
 
@@ -88,6 +89,7 @@ export default function NoteForm({ company, contacts, onSave }) {
         <fieldset className="note-form-row">
           <legend>Återkomst</legend>
           <label>Datum<input type="date" min={toDateKey(new Date())} value={date} onChange={(e) => setDate(e.target.value)} /></label>
+            <DayBookings date={date} companyId={company.id} />
           <label className="check">
             <input type="checkbox" checked={allDay} onChange={(e) => setAllDay(e.target.checked)} />
             {' '}Hela dagen

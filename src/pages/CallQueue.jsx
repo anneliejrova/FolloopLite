@@ -2,13 +2,15 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { useCompanies } from '../lib/useCompanies';
 import { useStoredState } from '../lib/useStoredState';
-import { filterByCity, filterByPhone, isInQueue, queueRank, sortQueue } from '../lib/companyInfo';
+import { filterByCity, filterByPhone, interestWeight, isInQueue, queueRank, sortQueue } from '../lib/companyInfo';
 import { askNotThereBody, logAttempt, logWritten, saveNoteWithFollowUp } from '../lib/notes';
 import { formatDay, formatTime, shortUrl, toHref } from '../lib/formatters';
 import Phone from '../components/Phone';
 import NoteFlag from '../components/NoteFlag';
+import InterestTag from '../components/InterestTag';
 import CityFilter from '../components/CityFilter';
 import PhoneFilter from '../components/PhoneFilter';
+import InterestSort from '../components/InterestSort';
 import NoteDialog from '../components/NoteDialog';
 
 // The queue: companies not reached by phone and without a booked follow-up.
@@ -17,6 +19,7 @@ export default function CallQueue() {
   const { companies, error, reload } = useCompanies();
   const [phoneMode, setPhoneMode] = useStoredState('queue.phone', 'all');
   const [city, setCity] = useStoredState('queue.city', '');
+  const [byInterest, setByInterest] = useStoredState('queue.byInterest', false);
   const [noteFor, setNoteFor] = useState(null);
 
   // --- Event handlers ---
@@ -51,7 +54,11 @@ export default function CallQueue() {
 
   const queue = companies.filter(isInQueue);
   const byPhone = filterByPhone(queue, phoneMode);
-  const list = sortQueue(filterByCity(byPhone, city));
+  const sorted = sortQueue(filterByCity(byPhone, city));
+  // With interest sort on: done-for-now stays last, interest decides the order within the rest.
+  const list = byInterest
+    ? [...sorted].sort((a, b) => (queueRank(a) === 2) - (queueRank(b) === 2) || interestWeight(a) - interestWeight(b))
+    : sorted;
   const left = list.filter((c) => queueRank(c) < 2).length;
 
   return (
@@ -60,6 +67,7 @@ export default function CallQueue() {
       <div className="filters">
         <PhoneFilter value={phoneMode} onChange={setPhoneMode} />
         <CityFilter companies={byPhone} value={city} onChange={setCity} />
+        <InterestSort value={byInterest} onChange={setByInterest} />
       </div>
       <p className="muted small">{left} kvar att kontakta · {list.length} i urvalet</p>
 
@@ -70,6 +78,7 @@ export default function CallQueue() {
             <div>
               <Link to={`/foretag/${c.id}`} className="row-title">{c.name}</Link>
               <NoteFlag show={c.hasNotes} />
+              <InterestTag interest={c.interest} />
               {c.city && <span className="muted"> · {c.city}</span>}
               {c.about && <div className="row-about">{c.about}</div>}
               <div className="row-meta">
@@ -83,7 +92,7 @@ export default function CallQueue() {
             <div className="row-website">
               {c.website && <a href={toHref(c.website)} target="_blank" rel="noreferrer">{shortUrl(c.website)} ↗</a>}
             </div>
-            <Phone number={c.displayPhone} />
+            <div className="row-phone"><Phone number={c.displayPhone} /></div>
             <div className="row-actions">
               {c.hasPhone && (
                 <>

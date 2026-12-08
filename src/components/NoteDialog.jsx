@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CHANNELS, toDateKey } from '../lib/formatters';
+import DayBookings from './DayBookings';
 
 const SUBJECTS = ['Ring tillbaka', 'Intervju', 'Möte'];
 
@@ -84,6 +85,7 @@ export default function NoteDialog({ company, contacts, defaultChannel = 'call',
           <fieldset>
             <legend>Återkomst</legend>
             <label>Datum<input type="date" min={toDateKey(new Date())} value={date} onChange={(e) => setDate(e.target.value)} /></label>
+            <DayBookings date={date} companyId={company.id} />
             <label className="check">
               <input type="checkbox" checked={allDay} onChange={(e) => setAllDay(e.target.checked)} />
               {' '}Hela dagen
