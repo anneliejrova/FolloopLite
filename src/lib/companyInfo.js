@@ -8,22 +8,25 @@ export function describeCompany(c, now = new Date()) {
   const primary = contacts.find((k) => k.is_primary);
   const anyDirect = contacts.find((k) => k.direct_phone)?.direct_phone;
   const realNotes = notes.filter((n) => n.kind === 'note');
+  // Notes that are an actual contact (call, mail, form). "Övrigt" (no channel) is just info and does not count.
+  const contactNotes = realNotes.filter((n) => n.channel);
   const latestBy = (channel) => realNotes.find((n) => n.channel === channel)?.created_at ?? null;
 
-  // "No answer" in a row since the latest real note.
+  // "No answer" in a row since the latest real contact ("Övrigt" notes are skipped).
   let attemptsInRow = 0;
   for (const n of notes) {
-    if (n.kind === 'note') break;
+    if (n.kind === 'note' && n.channel) break;
     if (n.kind === 'no_answer') attemptsInRow += 1;
   }
   const lastAttemptAt = notes.find((n) => n.kind === 'no_answer')?.created_at ?? null;
-  const lastContact = realNotes[0] ?? null; // newest real note
+  const lastContact = contactNotes[0] ?? null; // newest real contact
   const lastNote = realNotes[0] ?? null;
 
   return {
     ...c,
     primary,
-    hasNotes: realNotes.length > 0,
+    hasNotes: realNotes.length > 0, // any note, incl. "Övrigt" (green flag)
+    hasContact: contactNotes.length > 0, // called, mailed or form sent
     lastContactAt: lastContact?.created_at ?? null,
     lastContactChannel: lastContact ? lastContact.channel ?? '' : null,
     calledAt: latestBy('call'),

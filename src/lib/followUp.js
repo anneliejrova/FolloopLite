@@ -49,7 +49,7 @@ export function groupFollowUps(companies, now = new Date()) {
 
   // Ongoing without a date: active, has a real note, no follow-up. Longest since contact first.
   const undated = companies
-    .filter((c) => c.status === 'active' && c.hasNotes && !c.next_call_date)
+    .filter((c) => c.status === 'active' && c.hasContact && !c.next_call_date)
     .sort((a, b) => (a.lastContactAt < b.lastContactAt ? -1 : 1));
 
   return { overdue, todayTimed, todayAnytime, days, later, undated };
