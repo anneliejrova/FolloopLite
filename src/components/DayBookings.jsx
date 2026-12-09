@@ -12,7 +12,7 @@ export default function DayBookings({ date, companyId }) {
       .from('companies')
       .select('id, name, next_call_time, next_call_subject, next_call_contact_name')
       .eq('next_call_date', date)
-      .neq('status', 'declined')
+      .not('status', 'in', '(declined,unreachable)')
       .order('next_call_time', { ascending: true, nullsFirst: true })
       .then(({ data }) => setResult({ date, items: (data ?? []).filter((c) => c.id !== companyId) }));
   }, [date, companyId]);

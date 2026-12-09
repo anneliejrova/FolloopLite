@@ -28,7 +28,7 @@ const byWhen = (a, b) => (whenKey(a) < whenKey(b) ? -1 : whenKey(a) > whenKey(b)
 
 // Groups companies for the Today page. Companies that said no are never shown.
 export function groupFollowUps(companies, now = new Date()) {
-  const booked = companies.filter((c) => c.next_call_date && c.status !== 'declined');
+  const booked = companies.filter((c) => c.next_call_date && c.status !== 'declined' && c.status !== 'unreachable');
   const today = toDateKey(now);
   const state = (c) => followUpState(c.next_call_date, c.next_call_time, now);
 

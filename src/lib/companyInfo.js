@@ -105,9 +105,10 @@ export function filterByCity(list, query) {
   return list.filter((c) => (exact ? norm(c.city) === q : norm(c.city).startsWith(q)));
 }
 
-// Puts companies that said no last, keeping the order within each group.
+// Puts companies that said no last, and those that can't be reached after them, keeping the order within each group.
 export function declinedLast(list) {
-  return [...list].sort((a, b) => (a.status === 'declined') - (b.status === 'declined'));
+  const rank = (c) => (c.status === 'declined' ? 1 : c.status === 'unreachable' ? 2 : 0);
+  return [...list].sort((a, b) => rank(a) - rank(b));
 }
 
 // My interest as sort weight; not assessed (null) counts as medium.
@@ -120,14 +121,15 @@ export function sortByInterest(list, on = true) {
   return [...list].sort((a, b) => interestWeight(a) - interestWeight(b));
 }
 
-// List group in Företag: 0 = follow-up today or passed, 1 = rest, 2 = future follow-up, 3 = said no.
+// List group in Företag: 0 = follow-up today or passed, 1 = rest, 2 = future follow-up, 3 = said no, 4 = can't be reached.
 export function companyGroup(c, now = new Date()) {
+  if (c.status === 'unreachable') return 4;
   if (c.status === 'declined') return 3;
   if (!c.next_call_date) return 1;
   return followUpState(c.next_call_date, c.next_call_time, now) === 'future' ? 2 : 0;
 }
 
-// Orders Företag: due follow-ups first (earliest first), then the rest, then future follow-ups (soonest first), said no last.
+// Orders Företag: due follow-ups first (earliest first), then the rest, then future follow-ups (soonest first), said no, can't be reached last.
 // Within the middle and "said no" groups the incoming order is kept (name, or interest + name).
 export function sortCompanies(list, now = new Date()) {
   const when = (c) => `${c.next_call_date} ${c.next_call_time ?? '00:00'}`;
@@ -139,3 +141,6 @@ export function sortCompanies(list, now = new Date()) {
     return 0;
   });
 }
+
+// Said no, or can't be reached (ceased, doesn't exist, wrong details): dimmed, last in lists, never on Idag.
+export const isClosed = (c) => c.status === 'declined' || c.status === 'unreachable';

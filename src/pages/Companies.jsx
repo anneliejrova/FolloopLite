@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { useCompanies } from '../lib/useCompanies';
 import { useStoredState } from '../lib/useStoredState';
-import { companyGroup, filterByCity, filterByPhone, sortByInterest, sortByName, sortCompanies } from '../lib/companyInfo';
+import { companyGroup, isClosed, filterByCity, filterByPhone, sortByInterest, sortByName, sortCompanies } from '../lib/companyInfo';
 import { followUpState } from '../lib/followUp';
 import { formatDay, shortUrl, toHref } from '../lib/formatters';
 import Phone from '../components/Phone';
@@ -37,7 +37,7 @@ export default function Companies() {
 
       <ul className="list">
         {list.map((c) => (
-          <li key={c.id} className={`row company-row${c.status === 'declined' ? ' row-done' : ''}${companyGroup(c) === 0 ? ' row-today' : ''}`}>
+          <li key={c.id} className={`row company-row${isClosed(c) ? ' row-done' : ''}${companyGroup(c) === 0 ? ' row-today' : ''}`}>
             <div>
               <Link to={`/foretag/${c.id}`} className="row-title">{c.name}</Link>
               <NoteFlag show={c.hasNotes} />

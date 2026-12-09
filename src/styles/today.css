@@ -1,33 +1,94 @@
 /* --- Interest tags: outline + text, colour is never the only signal --- */
 .interest-tag {
-  display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem;
-  font-size: 0.75rem; font-weight: 600; vertical-align: middle;
-  border: 1px solid currentColor; border-radius: 4px; background: transparent;
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
 }
-h1 .interest-tag { font-size: 0.9rem; }
-.interest-high { color: var(--color-interest-high); }
-.interest-medium { color: var(--color-interest-medium); }
-.interest-low { color: var(--color-interest-low); }
-.interest-none { color: var(--color-interest-none); }
+h1 .interest-tag {
+  font-size: 0.9rem;
+}
+.interest-high {
+  color: var(--color-interest-high);
+}
+.interest-medium {
+  color: var(--color-interest-medium);
+}
+.interest-low {
+  color: var(--color-interest-low);
+}
+.interest-none {
+  color: var(--color-interest-none);
+}
 
 /* --- Today page --- */
-.today-date { font-size: 1rem; font-weight: 400; margin-left: 0.5rem; }
-.today details { margin-top: 1.25rem; }
-.today summary { cursor: pointer; list-style-position: outside; }
-.today summary h2 { display: inline; margin: 0; }
-.list > .row.today-row { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 1.5rem; align-items: center; }
-.list > .row.row-today { background: var(--color-today-bg); }
-.overdue-text { color: var(--color-overdue); font-weight: 600; }
-.day h3 { font-size: 0.95rem; margin: 0.9rem 0 0.35rem; }
-.day-empty h3 { font-weight: 400; color: var(--color-muted); margin: 0.2rem 0; }
+.today-date {
+  font-size: 1rem;
+  font-weight: 400;
+  margin-left: 0.5rem;
+}
+.today details {
+  margin-top: 1.25rem;
+}
+.today summary {
+  cursor: pointer;
+  list-style-position: outside;
+}
+.today summary h2 {
+  display: inline;
+  margin: 0;
+}
+.list > .row.today-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  column-gap: 1.5rem;
+  align-items: center;
+}
+.list > .row.row-today {
+  background: var(--color-today-bg);
+}
+.overdue-text {
+  color: var(--color-overdue);
+  font-weight: 600;
+}
+.day h3 {
+  font-size: 0.95rem;
+  margin: 0.9rem 0 0.35rem;
+}
+.day-empty h3 {
+  font-weight: 400;
+  color: var(--color-muted);
+  margin: 0.2rem 0;
+}
 
 /* --- Bookings on a chosen day (note form and popup) --- */
-.day-bookings { margin: 0.25rem 0 0.5rem; }
-.day-bookings p { margin: 0; }
-.day-bookings ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+.day-bookings {
+  margin: 0.25rem 0 0.5rem;
+}
+.day-bookings p {
+  margin: 0;
+}
+.day-bookings ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+}
 
 /* --- LIA link in the menu --- */
-.sidebar a.nav-lia { font-weight: 600; color: var(--color-interest-high); margin-bottom: 0.5rem; }
+.sidebar a.nav-lia {
+  font-weight: 600;
+  color: var(--color-interest-high);
+  margin-bottom: 0.5rem;
+}
 
 /* Interest sort checkbox in the filter row */
-.interest-sort { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+.interest-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
