@@ -19,6 +19,7 @@ export default function NoteForm({ company, contacts, onSave }) {
   const [time, setTime] = useState('');
   const [subject, setSubject] = useState('Ring tillbaka');
   const [followUpDone, setFollowUpDone] = useState(false);
+  const [mailRequested, setMailRequested] = useState(false);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
 
@@ -27,7 +28,7 @@ export default function NoteForm({ company, contacts, onSave }) {
     e.preventDefault();
     if (withFollowUp && !date) return setError('Välj ett datum för återkomsten.');
     if (withFollowUp && !allDay && !time) return setError('Välj en tid eller kryssa i Hela dagen.');
-    if (!body.trim() && !withFollowUp) return setError('Skriv något i anteckningen.');
+    if (!body.trim() && !withFollowUp && !mailRequested) return setError('Skriv något i anteckningen.');
     setSaving(true);
     const contact = contacts.find((c) => c.id === contactId);
     const err = await onSave({
@@ -39,6 +40,7 @@ export default function NoteForm({ company, contacts, onSave }) {
         ? { date, time: allDay ? null : time, subject: subject.trim() || null, contactName: contact?.name ?? null }
         : null,
       followUpDone,
+      mailRequested: channel !== 'email' && mailRequested,
     });
     setSaving(false);
     if (err) setError(err);
@@ -73,6 +75,12 @@ export default function NoteForm({ company, contacts, onSave }) {
       </div>
 
       <div className="note-form-row">
+        {channel !== 'email' && (
+          <label className="check">
+            <input type="checkbox" checked={mailRequested} onChange={(e) => setMailRequested(e.target.checked)} />
+            {' '}✉︎ Mail efterfrågas
+          </label>
+        )}
         <label className="check">
           <input type="checkbox" checked={withFollowUp} onChange={(e) => setWithFollowUp(e.target.checked)} />
           {' '}Sätt återkomst
